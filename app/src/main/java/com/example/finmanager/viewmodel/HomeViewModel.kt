@@ -2,10 +2,12 @@ package com.example.finmanager.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.finmanager.data.repositories.InvestmentRepository
-import com.example.finmanager.domain.CategoryEnum
-import com.example.finmanager.domain.GetInvestmentsUsecase
-import com.example.finmanager.domain.InvestmentEntity
+import com.example.finmanager.domain.entities.InvestmentEntity
+import com.example.finmanager.domain.enum.CategoryEnum
+import com.example.finmanager.domain.usecases.CreateInvestmentUsecase
+import com.example.finmanager.domain.usecases.DeleteInvestmentUsecase
+import com.example.finmanager.domain.usecases.GetInvestmentsUsecase
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -14,12 +16,13 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 
 class HomeViewModel(
-    private val getItemsUsecase: GetInvestmentsUsecase,
-    private val investmentRepository: InvestmentRepository
+    private val getInvestmentsUsecase: GetInvestmentsUsecase,
+    private val createInvestmentUsecase: CreateInvestmentUsecase,
+    private val deleteInvestmentUsecase: DeleteInvestmentUsecase,
 ) : ViewModel() {
     private val minGoal = BigDecimal("1000")
     private val maxGoal = BigDecimal("1000000")
-    private val defaultGoalAmount = BigDecimal("20000")
+    private val defaultGoalAmount = BigDecimal("100000")
 
     private val _uiState = MutableStateFlow(
         HomeUiState(
@@ -36,14 +39,16 @@ class HomeViewModel(
 
     private fun observeInvestment() {
         viewModelScope.launch {
+
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            delay(2000L)
 
 
-            getItemsUsecase.execute()
+            getInvestmentsUsecase.execute()
                 .catch { e ->
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
-                        error = e.message
+                        error = e.message ?: "Erro ao carregar investimentos"
                     )
                 }
                 .collect { items ->
@@ -106,13 +111,29 @@ class HomeViewModel(
 
         viewModelScope.launch {
             try {
-                investmentRepository.insertInvestment(newItem)
+                createInvestmentUsecase.execute(newItem)
             } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(error = e.message)
+                _uiState.value =
+                    _uiState.value.copy(error = e.message ?: "Erro ao carregar investimentos")
             }
         }
 
         return true
+    }
+
+    fun deleteInvestment(investment: InvestmentEntity) {
+        viewModelScope.launch {
+            try {
+                deleteInvestmentUsecase.execute(investment)
+            } catch (e: Exception) {
+                _uiState.value =
+                    _uiState.value.copy(error = e.message ?: "Erro ao deletar investimento")
+            }
+        }
+    }
+
+    fun clearError() {
+        _uiState.value = _uiState.value.copy(error = null)
     }
 }
 

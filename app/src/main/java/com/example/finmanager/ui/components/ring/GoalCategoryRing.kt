@@ -1,4 +1,4 @@
-package com.example.finmanager.ui.components
+package com.example.finmanager.ui.components.ring
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -34,8 +34,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.finmanager.domain.CategoryEnum
-import com.example.finmanager.domain.InvestmentEntity
+import com.example.finmanager.domain.entities.InvestmentEntity
+import com.example.finmanager.domain.enum.CategoryEnum
 import com.example.finmanager.ui.model.GoalRingCalculator
 import com.example.finmanager.utils.format.MoneyFormat
 import java.math.BigDecimal
@@ -280,6 +280,7 @@ private fun gradientColorsForCategory(category: CategoryEnum): Pair<Color, Color
         CategoryEnum.CDB -> Color(0xFFFFA726) to Color(0xFFFF7043)
         CategoryEnum.LCA -> Color(0xFF26A69A) to Color(0xFF66BB6A)
         CategoryEnum.LCI -> Color(0xFFFFD54F) to Color(0xFFFFB300)
+        CategoryEnum.OTHER -> Color(0xFF90A4AE) to Color(0xFF607D8B)
     }
 }
 

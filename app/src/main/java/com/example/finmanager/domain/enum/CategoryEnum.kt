@@ -1,4 +1,4 @@
-package com.example.finmanager.domain
+package com.example.finmanager.domain.enum
 
 enum class CategoryEnum {
     CDI,

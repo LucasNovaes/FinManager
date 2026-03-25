@@ -1,5 +1,6 @@
-package com.example.finmanager.domain
+package com.example.finmanager.domain.entities
 
+import com.example.finmanager.domain.enum.CategoryEnum
 import java.math.BigDecimal
 
 data class InvestmentEntity(
