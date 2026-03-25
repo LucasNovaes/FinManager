@@ -1,7 +1,7 @@
 package com.example.finmanager.data.models
 
-import com.example.finmanager.domain.CategoryEnum
-import com.example.finmanager.domain.InvestmentEntity
+import com.example.finmanager.domain.entities.InvestmentEntity
+import com.example.finmanager.domain.enum.CategoryEnum
 import java.math.BigDecimal
 
 data class InvestmentModel(

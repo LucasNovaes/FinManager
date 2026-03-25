@@ -1,6 +1,6 @@
 package com.example.finmanager.ui.model
 
-import com.example.finmanager.domain.CategoryEnum
+import com.example.finmanager.domain.enum.CategoryEnum
 import java.math.BigDecimal
 
 data class CategoryGoalSlice(

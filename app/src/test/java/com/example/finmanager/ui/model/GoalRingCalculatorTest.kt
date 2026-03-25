@@ -1,7 +1,7 @@
 package com.example.finmanager.ui.model
 
-import com.example.finmanager.domain.CategoryEnum
-import com.example.finmanager.domain.InvestmentEntity
+import com.example.finmanager.domain.entities.InvestmentEntity
+import com.example.finmanager.domain.enum.CategoryEnum
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -43,7 +43,7 @@ class GoalRingCalculatorTest {
     private fun investment(id: Long, category: CategoryEnum, amount: String): InvestmentEntity {
         return InvestmentEntity(
             id = id,
-            title = "item$id",
+            institutionName = "item$id",
             amount = BigDecimal(amount),
             imageUrl = "",
             category = category,

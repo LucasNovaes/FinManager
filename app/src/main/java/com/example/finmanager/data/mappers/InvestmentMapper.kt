@@ -1,8 +1,8 @@
 package com.example.finmanager.data.mappers
 
 import com.example.finmanager.data.local.entities.InvestmentLocalEntity
-import com.example.finmanager.domain.CategoryEnum
-import com.example.finmanager.domain.InvestmentEntity
+import com.example.finmanager.domain.entities.InvestmentEntity
+import com.example.finmanager.domain.enum.CategoryEnum
 import java.math.BigDecimal
 
 fun InvestmentLocalEntity.toDomain(): InvestmentEntity {

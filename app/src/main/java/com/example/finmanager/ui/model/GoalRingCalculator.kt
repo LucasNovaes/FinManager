@@ -1,6 +1,6 @@
 package com.example.finmanager.ui.model
 
-import com.example.finmanager.domain.InvestmentEntity
+import com.example.finmanager.domain.entities.InvestmentEntity
 import java.math.BigDecimal
 import java.math.RoundingMode
 
